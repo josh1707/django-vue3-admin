@@ -40,8 +40,8 @@ sys.path.insert(0, os.path.join(PLUGINS_PATH))
 ]
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = locals().get("DEBUG", True)
-ALLOWED_HOSTS = locals().get("ALLOWED_HOSTS", ["*"])
+DEBUG = True
+ALLOWED_HOSTS = ["*"]
 
 # 列权限需要排除的App应用
 COLUMN_EXCLUDE_APPS = ['channels', 'captcha'] + locals().get("COLUMN_EXCLUDE_APPS", [])
@@ -409,6 +409,7 @@ SHARED_APPS = []
 # 例如:
 # from dvadmin_upgrade_center.settings import *    # 升级中心
 from code_info.settings import *            # celery 异步任务
+from knowledge.settings import *
 # from dvadmin3_celery.settings import *            # celery 异步任务
 # from dvadmin_third.settings import *            # 第三方用户管理
 # from dvadmin_ak_sk.settings import *            # 秘钥管理管理
